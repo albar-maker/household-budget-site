@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HomeBudget — Household Budget Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="dashboard">
+<header class="site-header">
+  <div class="wrap">
+    <div class="brand">
+      <h1>HomeBudget</h1>
+      <p class="tagline">A calm monthly budget for the whole household</p>
+    </div>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="index.html" class="active">Dashboard</a>
+      <a href="planner.html">Budget Planner</a>
+      <a href="transactions.html">Transactions</a>
+      <a href="goals.html">Savings Goals</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="page-head">
+    <h2>Dashboard — <span data-month>November 2026</span></h2>
+    <p>Where the household stands this month: money in, money out, and what is left.</p>
+  </div>
+
+  <p class="example-note"><strong>Example household:</strong> the figures below are a realistic
+  example (two adults, two children, one salary plus freelance work). Add your own
+  transactions on the Transactions page — your numbers are saved in this browser.</p>
+
+  <section class="cards" aria-label="Monthly summary">
+    <div class="card">
+      <p class="label">Income</p>
+      <p class="big positive" id="sum-income">—</p>
+      <p class="sub">Salary + freelance this month</p>
+    </div>
+    <div class="card">
+      <p class="label">Spent</p>
+      <p class="big" id="sum-spent">—</p>
+      <p class="sub" id="sum-spent-sub">—</p>
+    </div>
+    <div class="card">
+      <p class="label">Left over</p>
+      <p class="big" id="sum-left">—</p>
+      <p class="sub">Income minus spending</p>
+    </div>
+    <div class="card">
+      <p class="label">Available to save</p>
+      <p class="big positive" id="sum-saved">—</p>
+      <p class="sub" id="sum-saved-sub">—</p>
+    </div>
+  </section>
+
+  <p class="pace-note" id="pace-note" aria-live="polite"></p>
+
+  <div class="two-col">
+    <section class="panel" aria-label="Spending by category">
+      <h3>Spending by category</h3>
+      <p class="hint">Each bar shows what was spent against the monthly budget for that category.</p>
+      <div id="category-bars"></div>
+      <p class="muted"><a href="planner.html">Adjust the budgets in the Budget Planner →</a></p>
+    </section>
+
+    <section class="panel" aria-label="Savings goals">
+      <h3>Savings goals</h3>
+      <p class="hint">Progress toward the things the household is saving for.</p>
+      <div id="goal-summary"></div>
+      <p class="muted"><a href="goals.html">Open Savings Goals to add money →</a></p>
+    </section>
+  </div>
+
+  <section class="panel" aria-label="Recent activity">
+    <h3>Recent activity</h3>
+    <p class="hint">The latest income and spending, newest first.</p>
+    <table>
+      <thead>
+        <tr><th>Date</th><th>Description</th><th>Category</th><th class="num">Amount</th></tr>
+      </thead>
+      <tbody id="recent-body"></tbody>
+    </table>
+    <p class="muted"><a href="transactions.html">See all transactions and add your own →</a></p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>HomeBudget runs entirely offline from its own files — no account, no network, no ads.
+    Figures are stored only in this browser. <button class="small secondary" id="reset-data" type="button">Reset to example data</button></p>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+</body>
+</html>

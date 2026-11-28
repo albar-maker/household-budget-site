@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HomeBudget — Transactions</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="transactions">
+<header class="site-header">
+  <div class="wrap">
+    <div class="brand">
+      <h1>HomeBudget</h1>
+      <p class="tagline">A calm monthly budget for the whole household</p>
+    </div>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="index.html">Dashboard</a>
+      <a href="planner.html">Budget Planner</a>
+      <a href="transactions.html" class="active">Transactions</a>
+      <a href="goals.html">Savings Goals</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="page-head">
+    <h2>Transactions — <span data-month>November 2026</span></h2>
+    <p>Every dollar in and out, in one place. Search, filter, add or delete — the
+    dashboard and planner update from the same numbers.</p>
+  </div>
+
+  <section class="cards" aria-label="Monthly summary">
+    <div class="card">
+      <p class="label">Income</p>
+      <p class="big positive" id="sum-income">—</p>
+      <p class="sub">Salary + freelance this month</p>
+    </div>
+    <div class="card">
+      <p class="label">Spent</p>
+      <p class="big" id="sum-spent">—</p>
+      <p class="sub" id="sum-spent-sub">—</p>
+    </div>
+    <div class="card">
+      <p class="label">Left over</p>
+      <p class="big" id="sum-left">—</p>
+      <p class="sub">Income minus spending</p>
+    </div>
+    <div class="card">
+      <p class="label">Available to save</p>
+      <p class="big positive" id="sum-saved">—</p>
+      <p class="sub" id="sum-saved-sub">—</p>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="Add a transaction">
+    <h3>Add income or spending</h3>
+    <p class="hint">Record it the day it happens — a budget you update is a budget you trust.</p>
+    <form class="add-form" id="add-form">
+      <div>
+        <label for="add-type">Type</label>
+        <select id="add-type">
+          <option value="expense">Expense</option>
+          <option value="income">Income</option>
+        </select>
+      </div>
+      <div>
+        <label for="add-desc">Description</label>
+        <input type="text" id="add-desc" placeholder="e.g. Weekly grocery shop" maxlength="80">
+      </div>
+      <div>
+        <label for="add-amount">Amount ($)</label>
+        <input type="number" id="add-amount" min="0.01" step="0.01" placeholder="0.00">
+      </div>
+      <div>
+        <label for="add-date">Date</label>
+        <input type="date" id="add-date" value="2026-11-28">
+      </div>
+      <div>
+        <label for="add-category">Category</label>
+        <select id="add-category"></select>
+      </div>
+      <div>
+        <button type="submit">Add transaction</button>
+        <p class="muted" id="add-ok" aria-live="polite"></p>
+        <p class="muted" id="add-error" aria-live="polite"></p>
+      </div>
+    </form>
+  </section>
+
+  <section class="panel" aria-label="All transactions">
+    <h3>All transactions</h3>
+    <p class="hint">Newest first. Use the search box and filters to find anything.
+    Deleting a transaction removes it for good, and the totals update at once.</p>
+    <div class="controls">
+      <input type="search" id="txn-search" placeholder="Search description or category…" aria-label="Search transactions">
+      <select id="txn-cat" aria-label="Filter by category">
+        <option value="">All categories</option>
+        <option>Housing</option>
+        <option>Groceries</option>
+        <option>Utilities</option>
+        <option>Transport</option>
+        <option>Dining Out</option>
+        <option>Entertainment</option>
+        <option>Health</option>
+        <option>Kids &amp; School</option>
+        <option>Subscriptions</option>
+        <option>Clothing</option>
+        <option>Other</option>
+        <option>Salary</option>
+        <option>Freelance</option>
+        <option>Other income</option>
+      </select>
+      <select id="txn-kind" aria-label="Filter by type">
+        <option value="">Income &amp; expenses</option>
+        <option value="expense">Expenses only</option>
+        <option value="income">Income only</option>
+      </select>
+    </div>
+    <p class="muted" id="txn-count"></p>
+    <table>
+      <thead>
+        <tr><th>Date</th><th>Description</th><th>Category</th><th class="num">Amount</th><th></th></tr>
+      </thead>
+      <tbody id="txn-body"></tbody>
+    </table>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>HomeBudget runs entirely offline from its own files — no account, no network, no ads.
+    Figures are stored only in this browser. <button class="small secondary" id="reset-data" type="button">Reset to example data</button></p>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+</body>
+</html>

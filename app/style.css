@@ -1,0 +1,313 @@
+/* HomeBudget — household budget planner. Plain CSS, no frameworks, no network. */
+
+:root {
+  --green: #166534;
+  --green-soft: #dcfce7;
+  --amber: #92400e;
+  --amber-soft: #fef3c7;
+  --red: #991b1b;
+  --red-soft: #fee2e2;
+  --ink: #1f2937;
+  --muted: #6b7280;
+  --line: #e5e7eb;
+  --card: #ffffff;
+  --page: #f6f7f4;
+  --radius: 12px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  background: var(--page);
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+a { color: var(--green); }
+
+/* ---------- header & navigation ---------- */
+
+.site-header {
+  background: var(--green);
+  color: #fff;
+  padding: 18px 20px 0;
+}
+
+.site-header .wrap,
+main.wrap,
+.site-footer .wrap {
+  max-width: 1020px;
+  margin: 0 auto;
+}
+
+.brand { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.brand h1 { margin: 0; font-size: 26px; letter-spacing: -0.5px; }
+.brand .tagline { margin: 0; color: #bbf7d0; font-size: 14px; }
+
+nav.main-nav {
+  display: flex;
+  gap: 4px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+
+nav.main-nav a {
+  color: #dcfce7;
+  text-decoration: none;
+  padding: 9px 14px;
+  border-radius: 8px 8px 0 0;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+nav.main-nav a:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
+nav.main-nav a.active { background: var(--page); color: var(--green); }
+
+/* ---------- layout ---------- */
+
+main.wrap { padding: 22px 20px 40px; }
+
+.page-head { margin: 4px 0 18px; }
+.page-head h2 { margin: 0 0 4px; font-size: 24px; }
+.page-head p { margin: 0; color: var(--muted); max-width: 680px; }
+
+.example-note {
+  background: var(--amber-soft);
+  border: 1px solid #fcd34d;
+  color: var(--amber);
+  border-radius: var(--radius);
+  padding: 10px 14px;
+  font-size: 14px;
+  margin: 0 0 18px;
+}
+
+.example-note strong { font-weight: 700; }
+
+.pace-note {
+  background: #eef6ee;
+  border: 1px solid #bbf7d0;
+  border-radius: var(--radius);
+  padding: 10px 14px;
+  font-size: 14px;
+  margin: 0 0 18px;
+}
+
+/* Visible keyboard focus, so every control is usable without a mouse. */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid #22c55e;
+  outline-offset: 2px;
+}
+
+/* ---------- summary cards ---------- */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+
+.card .label {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: var(--muted);
+  margin: 0 0 4px;
+}
+
+.card .big { font-size: 28px; font-weight: 700; margin: 0; line-height: 1.2; }
+.card .sub { font-size: 13px; color: var(--muted); margin: 6px 0 0; }
+.card .big.positive { color: var(--green); }
+.card .big.negative { color: var(--red); }
+
+.panel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px;
+  margin-bottom: 20px;
+}
+
+.panel h3 { margin: 0 0 4px; font-size: 18px; }
+.panel > p.hint { margin: 0 0 14px; color: var(--muted); font-size: 14px; }
+
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.two-col .panel { margin-bottom: 0; }
+
+/* ---------- bars & breakdowns ---------- */
+
+.bar-row { margin-bottom: 14px; }
+.bar-row:last-child { margin-bottom: 0; }
+
+.bar-row .bar-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  margin-bottom: 5px;
+  gap: 10px;
+}
+
+.bar-row .bar-head .cat { font-weight: 600; }
+.bar-row .bar-head .vals { color: var(--muted); white-space: nowrap; }
+
+.bar-track {
+  height: 12px;
+  background: #eef0ec;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.bar-fill { height: 100%; background: var(--green); border-radius: 6px; }
+.bar-fill.over { background: var(--red); }
+.bar-fill.warn { background: #d97706; }
+
+.bar-row .bar-foot {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.bar-row .bar-foot.over { color: var(--red); font-weight: 600; }
+.bar-row .bar-foot.under { color: var(--green); }
+
+/* ---------- tables ---------- */
+
+table { width: 100%; border-collapse: collapse; font-size: 15px; }
+th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--line); }
+th { font-size: 13px; text-transform: uppercase; letter-spacing: 0.4px; color: var(--muted); }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+td .neg { color: var(--red); }
+td .pos { color: var(--green); }
+tr:last-child td { border-bottom: none; }
+
+.badge {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  background: #eef2ff;
+  color: #3730a3;
+}
+
+.badge.income { background: var(--green-soft); color: var(--green); }
+.badge.expense { background: var(--red-soft); color: var(--red); }
+.badge.over { background: var(--red-soft); color: var(--red); }
+.badge.ok { background: var(--green-soft); color: var(--green); }
+.badge.warn { background: var(--amber-soft); color: var(--amber); }
+
+/* ---------- forms & controls ---------- */
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+  align-items: center;
+}
+
+.controls input[type="search"],
+.controls input[type="text"],
+.controls input[type="number"],
+.controls input[type="date"],
+.controls select {
+  padding: 9px 11px;
+  border: 1px solid #cbd5c9;
+  border-radius: 8px;
+  font-size: 15px;
+  background: #fff;
+  color: var(--ink);
+}
+
+.controls input[type="search"] { flex: 1; min-width: 180px; }
+
+form.add-form {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  align-items: end;
+}
+
+form.add-form label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+form.add-form input,
+form.add-form select {
+  width: 100%;
+  padding: 9px 11px;
+  border: 1px solid #cbd5c9;
+  border-radius: 8px;
+  font-size: 15px;
+  background: #fff;
+}
+
+button,
+.btn {
+  background: var(--green);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+}
+
+button:hover, .btn:hover { background: #14532d; }
+button.secondary { background: #fff; color: var(--green); border: 1px solid var(--green); }
+button.danger { background: #fff; color: var(--red); border: 1px solid var(--red); padding: 5px 10px; font-size: 13px; }
+button.small { padding: 6px 12px; font-size: 14px; }
+
+.empty { color: var(--muted); text-align: center; padding: 22px 0; }
+.muted { color: var(--muted); font-size: 14px; }
+.progress-big { font-size: 22px; font-weight: 700; }
+
+.goal-card { margin-bottom: 16px; }
+.goal-card:last-child { margin-bottom: 0; }
+.goal-card .goal-head { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+.goal-card .goal-head h4 { margin: 0; font-size: 17px; }
+
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding: 18px 20px 26px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.site-footer .wrap { max-width: 1020px; }
+
+/* ---------- responsive ---------- */
+
+@media (max-width: 760px) {
+  .cards { grid-template-columns: 1fr 1fr; }
+  .two-col { grid-template-columns: 1fr; }
+  form.add-form { grid-template-columns: 1fr 1fr; }
+  .brand h1 { font-size: 22px; }
+  .card .big { font-size: 23px; }
+  table { font-size: 14px; }
+  .hide-mobile { display: none; }
+}
+
+@media (max-width: 480px) {
+  .cards { grid-template-columns: 1fr; }
+  form.add-form { grid-template-columns: 1fr; }
+}

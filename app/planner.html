@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HomeBudget — Monthly Budget Planner</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="planner">
+<header class="site-header">
+  <div class="wrap">
+    <div class="brand">
+      <h1>HomeBudget</h1>
+      <p class="tagline">A calm monthly budget for the whole household</p>
+    </div>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="index.html">Dashboard</a>
+      <a href="planner.html" class="active">Budget Planner</a>
+      <a href="transactions.html">Transactions</a>
+      <a href="goals.html">Savings Goals</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="page-head">
+    <h2>Budget Planner — <span data-month>November 2026</span></h2>
+    <p>Set a monthly limit for every category, then watch actual spending against it.
+    A plan only works if it is written down — and adjusted when life changes.</p>
+  </div>
+
+  <section class="cards" aria-label="Monthly summary">
+    <div class="card">
+      <p class="label">Income</p>
+      <p class="big positive" id="sum-income">—</p>
+      <p class="sub">Salary + freelance this month</p>
+    </div>
+    <div class="card">
+      <p class="label">Spent</p>
+      <p class="big" id="sum-spent">—</p>
+      <p class="sub" id="sum-spent-sub">—</p>
+    </div>
+    <div class="card">
+      <p class="label">Left over</p>
+      <p class="big" id="sum-left">—</p>
+      <p class="sub">Income minus spending</p>
+    </div>
+    <div class="card">
+      <p class="label">Available to save</p>
+      <p class="big positive" id="sum-saved">—</p>
+      <p class="sub" id="sum-saved-sub">—</p>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="Planned versus actual">
+    <h3>Planned vs. actual</h3>
+    <p class="hint">Green means inside the budget, amber is close to the limit, red is over.</p>
+    <div id="planner-rows"></div>
+    <p class="muted" id="planner-total"></p>
+  </section>
+
+  <section class="panel" aria-label="Edit the budget">
+    <h3>Set the budget</h3>
+    <p class="hint">Change any monthly limit and save. The bars above update at once,
+    and the new limits are kept in this browser.</p>
+    <form class="add-form" id="budget-form">
+      <div id="budget-inputs" style="display: contents;"></div>
+      <div>
+        <button type="submit">Save budget</button>
+        <p class="muted" id="budget-saved" aria-live="polite"></p>
+      </div>
+    </form>
+  </section>
+
+  <section class="panel" aria-label="How the plan works">
+    <h3>How to use this plan</h3>
+    <p class="hint">Three rules that keep a household budget honest:</p>
+    <ul>
+      <li><strong>Budget before the month starts.</strong> Give every dollar a job — spending, bills or savings — before it arrives.</li>
+      <li><strong>Track as you go.</strong> Add each expense on the Transactions page; the bars here move with it.</li>
+      <li><strong>Adjust, don't abandon.</strong> If groceries run over, move money from another category instead of giving up on the plan.</li>
+      <li><strong>A starting shape.</strong> A common split is 50% needs, 30% wants and 20% savings — the example plan here spends about 49% of income, saves toward $800 a month, and leaves the rest as breathing room.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>HomeBudget runs entirely offline from its own files — no account, no network, no ads.
+    Figures are stored only in this browser. <button class="small secondary" id="reset-data" type="button">Reset to example data</button></p>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+</body>
+</html>

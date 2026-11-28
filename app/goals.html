@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HomeBudget — Savings Goals</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="goals">
+<header class="site-header">
+  <div class="wrap">
+    <div class="brand">
+      <h1>HomeBudget</h1>
+      <p class="tagline">A calm monthly budget for the whole household</p>
+    </div>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="index.html">Dashboard</a>
+      <a href="planner.html">Budget Planner</a>
+      <a href="transactions.html">Transactions</a>
+      <a href="goals.html" class="active">Savings Goals</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="page-head">
+    <h2>Savings Goals — <span data-month>November 2026</span></h2>
+    <p>Saving works best with a name and a number on it. Pick a goal, set a target,
+    and add money whenever there is some left over.</p>
+  </div>
+
+  <section class="cards" aria-label="Monthly summary">
+    <div class="card">
+      <p class="label">Income</p>
+      <p class="big positive" id="sum-income">—</p>
+      <p class="sub">Salary + freelance this month</p>
+    </div>
+    <div class="card">
+      <p class="label">Spent</p>
+      <p class="big" id="sum-spent">—</p>
+      <p class="sub" id="sum-spent-sub">—</p>
+    </div>
+    <div class="card">
+      <p class="label">Left over</p>
+      <p class="big" id="sum-left">—</p>
+      <p class="sub">Income minus spending</p>
+    </div>
+    <div class="card">
+      <p class="label">Available to save</p>
+      <p class="big positive" id="sum-saved">—</p>
+      <p class="sub" id="sum-saved-sub">—</p>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="Your goals">
+    <h3>Your goals</h3>
+    <p class="hint" id="goals-total"></p>
+    <div id="goal-list"></div>
+  </section>
+
+  <section class="panel" aria-label="Add a goal">
+    <h3>Start a new goal</h3>
+    <p class="hint">Give the saving a name and a target. You can add money to it
+    from the list above, a little at a time. Adding money never takes a goal
+    past its target — once it reaches 100%, it is done.</p>
+    <form class="add-form" id="goal-form">
+      <div>
+        <label for="goal-name">Goal name</label>
+        <input type="text" id="goal-name" placeholder="e.g. New washing machine" maxlength="60">
+      </div>
+      <div>
+        <label for="goal-target">Target amount ($)</label>
+        <input type="number" id="goal-target" min="1" step="1" placeholder="1000">
+      </div>
+      <div>
+        <label for="goal-saved">Already saved ($)</label>
+        <input type="number" id="goal-saved" min="0" step="1" placeholder="0">
+      </div>
+      <div>
+        <button type="submit">Add goal</button>
+        <p class="muted" id="goal-error" aria-live="polite"></p>
+      </div>
+    </form>
+  </section>
+
+  <section class="panel" aria-label="Saving tips">
+    <h3>Three habits that make saving stick</h3>
+    <ul>
+      <li><strong>Pay yourself first.</strong> Move the savings target to the goal on payday, before the month's spending starts.</li>
+      <li><strong>Round up the small wins.</strong> Money left over in a category at month's end goes straight to a goal.</li>
+      <li><strong>Keep the emergency fund first.</strong> Three to six months of essentials, in a separate place, before saving for wants.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>HomeBudget runs entirely offline from its own files — no account, no network, no ads.
+    Figures are stored only in this browser. <button class="small secondary" id="reset-data" type="button">Reset to example data</button></p>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+</body>
+</html>
